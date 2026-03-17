@@ -1,0 +1,25 @@
+body{
+background:#f8f9fa;
+}
+
+.card{
+margin-bottom:20px;
+height: 100%;
+
+}
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.select2-container .select2-selection--single {
+  height: 38px !important;
+  padding: 5px
+}
+.card:hover{
+transform:scale(1.03);
+transition:0.3s;
+}
+.product {
+  display: flex;
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce Page</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link
+    href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css"
+    rel="stylesheet"
+  />
+</head>
+
+<body class="container mt-4">
+     <header class="p-3 text-white bg-dark sticky-top">
+        <div class="row">
+            <div class="col-12 col-md-6">
+            <h1>QuickBuy Store</h1>
+            </div>
+                <div class="col mt-2 d-flex justify-content-center">
+                <nav>
+                <ul class="list-inline">
+                <li class="list-inline-item "><a class="text-white"  href="#">Home</a></li>
+                <li class="list-inline-item"><a class="text-white" href="#">Cart</a></li>  
+                <li class="list-inline-item"><a class="text-white" href="#">Contact</a></li>
+                </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+<div class="row mt-3 mb-4">
+
+  <!-- Category Filter -->
+  <div class="col-md-4">
+    <select class="select2 form-select " onchange="filterProducts(this.value)">
+      <option value="all">All Categories</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+      <option value="books">Books</option>
+      <option value="auto">Automobile Accessories</option>
+    </select>
+  </div>
+
+
+
+  <!-- Search Box -->
+  <div class="col-md-4">
+    <input type="text"   class="form-control " placeholder="Search products..."
+           onkeyup="searchProducts(this.value)">
+  </div>
+
+</div>
+
+<!-- Products -->
+<div class="row g-4" id="productList">
+
+<div class="col-12 col-sm-6 col-md-3 product electronics">
+<div class="card p-3">
+<img src="images/headphones.jpg"    alt="Headphones">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Headphones</h5>
+<h5>₹1500</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Headphones',1500)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product electronics">
+<div class="card p-3">
+<img src="images/iron.jpg" alt="Iron Box">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Iron Box</h5>
+<h5>₹800</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Iron Box',800)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product electronics">
+<div class="card p-3">
+<img src="images/fan.jpg" alt="Table Fan">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Table Fan</h5>
+<h5>₹7000</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Table Fan',7000)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product electronics">
+<div class="card p-3">
+<img src="images/watch.jpg" alt="Smart Watch">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Smart Watch</h5>
+<h5>₹3000</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Smart Watch',3000)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product clothing">
+<div class="card p-3">
+<img src="images/tshrit.jpg" alt="T-shirt">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">T-Shirt</h5>
+<h5>₹500</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('T-Shirt',500)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product clothing">
+<div class="card p-3">
+<img src="images/kurti.jpg" alt="Kurtis">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Kurtis</h5>
+<h5>₹600</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Kurtis',600)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product clothing">
+<div class="card p-3">
+<img src="images/jeans.jpg" alt="Jeans">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Jeans</h5>
+<h5>₹800</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Jeans',800)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+
+
+<div class="col-12 col-sm-6 col-md-3 product clothing">
+<div class="card p-3">
+<img src="images/jacket.jpg" alt="Jacket" style="height: 340px;">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Jacket</h5>
+<h5>₹1200</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Jacket',1200)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product books">
+<div class="card p-3">
+<img src="images/python.jpg" alt="Python book">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Python Book</h5>
+<h5>₹700</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Python Book',700)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product books">
+<div class="card p-3">
+<img src="images/js.jpg" alt="Javascript Book">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">JavaScript Book</h5>
+<h5>₹650</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('JavaScript Book',650)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product books">
+<div class="card p-3">
+<img src="images/was i.jpg" alt="Was I ever enough?">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Was I Ever Enough?</h5>
+<h5>₹1000</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Was I Ever Enough?',1000)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product books">
+<div class="card p-3">
+<img src="images/harry.png" alt="Harry potter book" style="height: 250px;">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Harry Potter and the chamber of scerets</h5>
+<h5>₹1200</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Harry Potter and the chamber of scerets',1200)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product auto">
+<div class="card p-3">
+<img src="images/car phonejpg.jpg" alt="car phone holder" style="height: 270px;">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Car Phone Holder</h5>
+<h5>₹300</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Car Holder',300)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product auto">
+<div class="card p-3">
+<img src="images/claening.jpg" alt="cleaning kit">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Cleaning Kit</h5>
+<h5>₹1000</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Cleaning kit',1000)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product auto">
+<div class="card p-3">
+<img src="images/steeringjpg.jpg" alt="Steering wheel cover">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Steering Wheel Cover</h5>
+<h5>₹1200</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Steering Wheel Cover',1200)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-12 col-sm-6 col-md-3 product auto">
+<div class="card p-3">
+<img src="images/carcover.jpg" alt="car cover">
+<div class="card-body d-flex flex-column text-center">
+<h5 class="product-name">Car Cover</h5>
+<h5>₹450</h5>
+<button class="btn btn-secondary mt-auto" onclick="addToCart('Car Cover',450)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<h4>Shopping Cart</h4>
+
+<ul id="cartList" class="list-group mb-3 "></ul>
+
+<h5>Total Amount: ₹ <span id="total">0</span></h5>
+
+<!-- JavaScript -->
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
